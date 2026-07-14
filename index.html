@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Método Nicolas | Personal Trainer</title>
+<meta name="description" content="Treino inteligente baseado em avaliação funcional completa. Resultado real, com método e segurança.">
+<meta name="theme-color" content="#0a0d0c">
+<link rel="canonical" href="https://nicolasmaielo-cmyk.github.io/nicolastrainer001/">
+
+<!-- Open Graph (preview no WhatsApp / Instagram / Facebook) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Método Nicolas">
+<meta property="og:title" content="Método Nicolas | Resultado não é sorte, é método">
+<meta property="og:description" content="Avaliação funcional completa + treino individualizado. Personal trainer especializado em resultado real e seguro.">
+<meta property="og:image" content="og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://nicolasmaielo-cmyk.github.io/nicolastrainer001/">
+<meta property="og:locale" content="pt_BR">
+
+<!-- Twitter / X card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Método Nicolas | Resultado não é sorte, é método">
+<meta name="twitter:description" content="Avaliação funcional completa + treino individualizado. Resultado real e seguro.">
+<meta name="twitter:image" content="og-image.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============ DESIGN TOKENS ============ */
+:root{
+  --bg:#0a0d0c;
+  --bg-alt:#0e1412;
+  --surface:rgba(255,255,255,0.04);
+  --surface-strong:rgba(255,255,255,0.07);
+  --line:rgba(255,255,255,0.09);
+
+  --accent:#00ff88;
+  --accent-2:#00ccff;
+  --accent-soft:rgba(0,255,136,0.12);
+  --warn:#ff5470;
+
+  --text:#f2f5f3;
+  --text-muted:#9aa8a3;
+  --text-dim:#5f6c67;
+
+  --display:'Unbounded', sans-serif;
+  --body:'Inter', sans-serif;
+  --mono:'Space Mono', monospace;
+
+  --ease:cubic-bezier(.16,.84,.44,1);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+html{scroll-behavior:smooth;}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--body);
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+img{display:block;max-width:100%;}
+
+::selection{background:var(--accent);color:#000;}
+
+/* subtle noise/grain for premium depth */
+body::before{
+  content:"";
+  position:fixed;inset:0;
+  pointer-events:none;
+  z-index:999;
+  opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode:overlay;
+}
+
+/* ============ UTILITIES ============ */
+.eyebrow{
+  font-family:var(--mono);
+  font-size:12px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--accent);
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:14px;
+  justify-content:center;
+}
+.eyebrow::before{
+  content:"";width:22px;height:1px;background:var(--accent);
+}
+.eyebrow::after{
+  content:"";width:22px;height:1px;background:var(--accent);
+}
+
+.title{
+  text-align:center;
+  font-family:var(--display);
+  font-weight:700;
+  font-size:clamp(26px,4vw,44px);
+  letter-spacing:-.01em;
+  margin-bottom:16px;
+  line-height:1.15;
+}
+
+.subtitle{
+  text-align:center;
+  color:var(--text-muted);
+  max-width:620px;
+  margin:0 auto 50px;
+  font-size:16px;
+}
+
+.section{
+  max-width:1100px;
+  margin:auto;
+  padding:120px 24px;
+}
+.section.tight{padding-top:60px;}
+
+.reveal{
+  opacity:0;
+  transform:translateY(28px);
+  transition:opacity .8s var(--ease), transform .8s var(--ease);
+}
+.reveal.in{opacity:1;transform:translateY(0);}
+.reveal.delay-1{transition-delay:.1s;}
+.reveal.delay-2{transition-delay:.2s;}
+.reveal.delay-3{transition-delay:.3s;}
+
+/* ============ BUTTONS ============ */
+.btn{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:17px 38px;
+  background:var(--accent);
+  color:#000;
+  border:none;
+  border-radius:999px;
+  text-decoration:none;
+  font-family:var(--body);
+  font-weight:700;
+  font-size:15px;
+  letter-spacing:.01em;
+  cursor:pointer;
+  overflow:hidden;
+  transition:transform .35s var(--ease), box-shadow .35s var(--ease);
+  box-shadow:0 0 0 0 rgba(0,255,136,.5);
+}
+.btn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 12px 34px -8px rgba(0,255,136,.55);
+}
+.btn:active{transform:translateY(-1px);}
+.btn svg{width:16px;height:16px;transition:transform .3s var(--ease);}
+.btn:hover svg{transform:translateX(4px);}
+
+.btn-ghost{
+  background:transparent;
+  color:var(--text);
+  border:1px solid var(--line);
+  box-shadow:none;
+}
+.btn-ghost:hover{
+  border-color:var(--accent);
+  color:var(--accent);
+  box-shadow:0 0 24px -8px rgba(0,255,136,.4);
+}
+
+/* ============ HERO ============ */
+.hero{
+  position:relative;
+  height:100svh;
+  min-height:640px;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+.hero video{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  object-fit:cover;
+  filter:brightness(.32) saturate(1.1);
+}
+.hero .overlay{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(0,255,136,.14), transparent 60%),
+    linear-gradient(180deg, rgba(10,13,12,.4) 0%, rgba(10,13,12,.55) 45%, var(--bg) 100%);
+}
+
+.hero-content{position:relative;z-index:2;padding:0 20px;}
+
+.hero .eyebrow{opacity:0;animation:fadeUp .7s var(--ease) .1s forwards;}
+
+.hero h1{
+  font-family:var(--display);
+  font-weight:900;
+  font-size:clamp(34px,7.5vw,84px);
+  line-height:1.02;
+  letter-spacing:-.02em;
+  overflow:hidden;
+}
+.hero h1 .line{
+  display:block;
+  overflow:hidden;
+}
+.hero h1 .line span{
+  display:block;
+  transform:translateY(110%);
+  animation:lineUp .9s var(--ease) forwards;
+}
+.hero h1 .line:nth-child(1) span{animation-delay:.15s;}
+.hero h1 .line:nth-child(2) span{
+  animation-delay:.28s;
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+
+.hero p.lead{
+  margin-top:22px;
+  color:var(--text-muted);
+  font-size:clamp(15px,1.8vw,18px);
+  max-width:520px;
+  margin-left:auto;margin-right:auto;
+  opacity:0;
+  animation:fadeUp .8s var(--ease) .5s forwards;
+}
+
+.hero .cta-row{
+  margin-top:34px;
+  display:flex;gap:14px;justify-content:center;flex-wrap:wrap;
+  opacity:0;
+  animation:fadeUp .8s var(--ease) .65s forwards;
+}
+
+.scroll-cue{
+  position:absolute;bottom:28px;left:50%;transform:translateX(-50%);
+  z-index:2;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  color:var(--text-dim);
+  font-family:var(--mono);font-size:10px;letter-spacing:.14em;
+  opacity:0;animation:fadeUp .8s var(--ease) .9s forwards;
+}
+.scroll-cue .line-anim{width:1px;height:34px;background:linear-gradient(var(--accent),transparent);animation:scrollLine 1.8s ease-in-out infinite;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+@keyframes lineUp{to{transform:translateY(0);}}
+@keyframes scrollLine{0%{transform:scaleY(0);transform-origin:top;}50%{transform:scaleY(1);transform-origin:top;}51%{transform-origin:bottom;}100%{transform:scaleY(0);transform-origin:bottom;}}
+
+/* ============ ASSESSMENT / RADAR (signature element) ============ */
+.assess{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:60px;
+  align-items:center;
+  max-width:1100px;
+  margin:0 auto;
+  padding:100px 24px;
+}
+@media(max-width:840px){.assess{grid-template-columns:1fr;gap:40px;}}
+
+.assess-copy .eyebrow{justify-content:flex-start;}
+.assess-copy .eyebrow::after{display:none;}
+.assess-copy h2{
+  font-family:var(--display);
+  font-weight:700;
+  font-size:clamp(24px,3.4vw,36px);
+  line-height:1.2;
+  margin-bottom:18px;
+}
+.assess-copy p{color:var(--text-muted);margin-bottom:14px;font-size:15.5px;}
+.assess-copy p b{color:var(--text);}
+
+.radar-wrap{
+  position:relative;
+  aspect-ratio:1/1;
+  display:flex;align-items:center;justify-content:center;
+}
+.radar-wrap svg{width:100%;height:100%;max-width:400px;}
+.radar-poly{
+  transform-origin:center;
+  transform:scale(0);
+  transition:transform 1.1s var(--ease);
+}
+.radar-wrap.in .radar-poly{transform:scale(1);}
+.radar-grid{stroke:rgba(255,255,255,.12);}
+.radar-axis-label{
+  font-family:var(--mono);
+  font-size:10.5px;
+  fill:var(--text-muted);
+  letter-spacing:.04em;
+}
+.radar-scan{
+  transform-origin:200px 200px;
+  animation:scan 4s linear infinite;
+}
+@media(prefers-reduced-motion:reduce){.radar-scan{animation:none;}}
+@keyframes scan{to{transform:rotate(360deg);}}
+
+/* ============ MEDIA PLACEHOLDER (fallback for missing photos/videos) ============ */
+.media-placeholder{
+  position:relative;
+  width:100%;height:100%;
+  min-height:120px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:10px;
+  text-align:center;
+  padding:16px;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(0,255,136,.16), transparent 55%),
+    radial-gradient(circle at 80% 80%, rgba(0,204,255,.14), transparent 55%),
+    var(--bg-alt);
+  border:1px dashed rgba(255,255,255,.14);
+  color:var(--text-dim);
+  overflow:hidden;
+}
+.media-placeholder::before{
+  content:"";
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+  background-size:22px 22px;
+  mask-image:radial-gradient(circle at center, #000 0%, transparent 75%);
+}
+.media-placeholder svg{width:26px;height:26px;stroke:var(--accent);opacity:.8;position:relative;z-index:1;flex-shrink:0;}
+.media-placeholder .mp-label{
+  position:relative;z-index:1;
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.05em;
+  color:var(--text-muted);
+  max-width:220px;
+}
+.media-placeholder .mp-file{
+  position:relative;z-index:1;
+  font-family:var(--mono);
+  font-size:9.5px;
+  color:var(--text-dim);
+  opacity:.7;
+}
+
+/* ============ REPORT PREVIEW ============ */
+.report-preview{
+  max-width:640px;
+  margin:0 auto 0;
+  padding:0 24px 120px;
+}
+.report-card{
+  position:relative;
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
+  padding:26px 26px 24px;
+  overflow:hidden;
+  font-family:var(--mono);
+}
+.report-card .report-head{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--text-dim);
+  border-bottom:1px solid var(--line);
+  padding-bottom:14px;margin-bottom:14px;
+}
+.report-card .report-head b{color:var(--accent);}
+.report-row{
+  display:flex;justify-content:space-between;
+  font-size:13px;
+  padding:9px 0;
+  color:var(--text-muted);
+  border-bottom:1px dashed rgba(255,255,255,.06);
+}
+.report-row b{color:var(--text);font-weight:400;}
+.report-row .ok{color:var(--accent);}
+.report-blur{
+  filter:blur(6px);
+  user-select:none;
+  pointer-events:none;
+}
+.report-lock{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:12px;
+  text-align:center;
+  padding:20px;
+  background:linear-gradient(180deg, transparent, rgba(10,13,12,.85) 45%, var(--bg) 92%);
+}
+.report-lock svg{width:26px;height:26px;stroke:var(--accent);}
+.report-lock p{
+  font-family:var(--body);
+  font-size:13.5px;
+  color:var(--text-muted);
+  max-width:280px;
+}
+.report-lock .btn{padding:12px 26px;font-size:13.5px;}
+
+/* ============ CARDS / GRID ============ */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:20px;
+}
+
+.card{
+  position:relative;
+  background:var(--surface);
+  border:1px solid var(--line);
+  padding:28px 24px;
+  border-radius:16px;
+  transition:transform .4s var(--ease), border-color .4s var(--ease), background .4s var(--ease);
+}
+.card:hover{
+  transform:translateY(-6px);
+  border-color:rgba(0,255,136,.35);
+  background:var(--surface-strong);
+}
+
+.card h3{
+  font-family:var(--display);
+  font-size:16px;
+  font-weight:500;
+  margin-bottom:8px;
+}
+.card p{color:var(--text-muted);font-size:14px;}
+
+/* fit / not-fit split */
+.fit-split{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+@media(max-width:700px){.fit-split{grid-template-columns:1fr;}}
+.fit-col h3{
+  font-family:var(--mono);
+  font-size:12px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  margin-bottom:16px;
+  display:flex;align-items:center;gap:8px;
+}
+.fit-col.yes h3{color:var(--accent);}
+.fit-col.no h3{color:var(--warn);}
+.fit-item{
+  display:flex;gap:12px;align-items:flex-start;
+  padding:14px 0;
+  border-bottom:1px solid var(--line);
+  font-size:14.5px;
+  color:var(--text-muted);
+}
+.fit-item:last-child{border-bottom:none;}
+.fit-item svg{flex-shrink:0;margin-top:2px;}
+.fit-col.yes svg{stroke:var(--accent);}
+.fit-col.no svg{stroke:var(--warn);}
+
+/* numbered test cards */
+.test-card{
+  position:relative;
+  padding-top:44px;
+}
+.test-card .num{
+  position:absolute;top:22px;left:24px;
+  font-family:var(--mono);
+  font-size:11px;
+  color:var(--text-dim);
+}
+
+/* ============ VIDEO ============ */
+.video-box{
+  width:240px;
+  aspect-ratio:9/16;
+  margin:50px auto 0;
+  border-radius:20px;
+  overflow:hidden;
+  border:1px solid var(--line);
+  box-shadow:0 30px 70px -30px rgba(0,255,136,.25);
+}
+.video-box video{width:100%;height:100%;object-fit:cover;}
+
+/* ============ RESULTS / STATS ============ */
+.stat-row{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:20px;margin-bottom:60px;
+}
+@media(max-width:700px){.stat-row{grid-template-columns:1fr;}}
+.stat{
+  text-align:center;
+  padding:32px 20px;
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:var(--surface);
+}
+.stat .num{
+  font-family:var(--display);
+  font-weight:900;
+  font-size:clamp(30px,4vw,42px);
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.stat .label{
+  font-family:var(--mono);
+  font-size:11px;
+  color:var(--text-muted);
+  letter-spacing:.06em;
+  margin-top:6px;
+  text-transform:uppercase;
+}
+
+.transform-card{overflow:hidden;padding:0;}
+.transform-grid{display:grid;grid-template-columns:1fr 1fr;}
+.transform-grid figure{position:relative;margin:0;}
+.transform-grid img{height:340px;width:100%;object-fit:cover;}
+.transform-grid figcaption{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:14px;
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  background:linear-gradient(transparent,rgba(0,0,0,.75));
+  color:var(--text-muted);
+}
+.transform-grid figcaption.after{color:var(--accent);}
+
+.practice-card img{border-radius:14px;margin-bottom:16px;height:220px;width:100%;object-fit:cover;}
+
+/* ============ PLANOS ============ */
+.plan-card{display:flex;flex-direction:column;}
+.plan-card h3{font-size:19px;margin-bottom:12px;}
+.plan-card .desc{color:var(--text-muted);font-size:14px;margin-bottom:20px;flex-grow:1;}
+.plan-card.featured{
+  border-color:rgba(0,255,136,.4);
+  background:linear-gradient(180deg, rgba(0,255,136,.06), transparent 60%);
+}
+.plan-badge{
+  display:inline-block;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:#000;
+  background:var(--accent);
+  padding:4px 10px;
+  border-radius:999px;
+  margin-bottom:14px;
+  width:fit-content;
+}
+
+.phone{
+  width:180px;
+  aspect-ratio:9/17;
+  margin:0 auto 20px;
+  border-radius:24px;
+  padding:8px;
+  background:#0d1211;
+  border:1px solid rgba(0,255,136,.35);
+  box-shadow:0 0 30px -10px rgba(0,255,136,.35);
+  overflow:hidden;
+}
+.phone img{width:100%;height:100%;object-fit:cover;border-radius:16px;transition:opacity .5s ease;}
+
+.app-box{
+  margin-top:16px;
+  padding:16px;
+  border-radius:12px;
+  background:rgba(255,255,255,.03);
+  border:1px solid var(--line);
+  display:flex;gap:12px;align-items:center;
+}
+.app-box img{width:44px;height:44px;object-fit:contain;flex-shrink:0;}
+.app-box p{font-size:12.5px;color:var(--text-muted);}
+.app-box p b{color:var(--text);}
+
+/* ============ FORM ============ */
+.form-shell{
+  max-width:560px;margin:auto;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:40px clamp(20px,5vw,44px);
+}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+@media(max-width:520px){.form-grid{grid-template-columns:1fr;}}
+.field{margin-bottom:14px;}
+.field.full{grid-column:1/-1;}
+label{
+  display:block;
+  font-family:var(--mono);
+  font-size:10.5px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--text-dim);
+  margin-bottom:7px;
+}
+input, select{
+  width:100%;
+  padding:13px 14px;
+  background:rgba(255,255,255,.03);
+  border:1px solid var(--line);
+  border-radius:9px;
+  color:var(--text);
+  font-family:var(--body);
+  font-size:14.5px;
+  transition:border-color .25s ease, background .25s ease;
+}
+input::placeholder{color:var(--text-dim);}
+input:focus, select:focus{
+  outline:none;
+  border-color:var(--accent);
+  background:rgba(255,255,255,.05);
+}
+select option{background:#0e1412;}
+
+form .btn{width:100%;justify-content:center;margin-top:6px;}
+
+/* ============ FLOATING CTAs ============ */
+.whatsapp{
+  position:fixed;bottom:22px;right:22px;
+  z-index:50;
+  width:56px;height:56px;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--accent);
+  color:#000;
+  border-radius:50%;
+  box-shadow:0 8px 24px -6px rgba(0,255,136,.6);
+  transition:transform .3s var(--ease);
+}
+.whatsapp:hover{transform:scale(1.08);}
+.whatsapp svg{width:26px;height:26px;}
+
+/* ============ FOOTER ============ */
+footer{
+  text-align:center;
+  padding:50px 24px 100px;
+  color:var(--text-dim);
+  font-family:var(--mono);
+  font-size:11.5px;
+  letter-spacing:.05em;
+}
+
+/* accessibility: focus visibility */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:3px;
+}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <video autoplay muted loop playsinline>
+    <source src="video.mp4" type="video/mp4">
+  </video>
+  <div class="overlay"></div>
+
+  <div class="hero-content">
+    <p class="eyebrow">Método AESIC · Avaliação + Treino</p>
+    <h1>
+      <span class="line"><span>RESULTADO NÃO É SORTE</span></span>
+      <span class="line"><span>É MÉTODO</span></span>
+    </h1>
+    <p class="lead">Se você não evolui, o problema não é esforço — é falta de método. Avaliação completa + treino inteligente + acompanhamento real.</p>
+    <div class="cta-row">
+      <a href="https://wa.me/5531988786990?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20come%C3%A7ar." class="btn">
+        Começar agora
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a href="#avaliacao" class="btn btn-ghost">Ver a avaliação</a>
+    </div>
+  </div>
+
+  <div class="scroll-cue"><span class="line-anim"></span>SCROLL</div>
+</section>
+
+<!-- ============ AVALIAÇÃO (signature radar) ============ -->
+<div class="assess" id="avaliacao">
+  <div class="assess-copy reveal">
+    <p class="eyebrow">Avaliação Funcional</p>
+    <h2>Essa não é uma avaliação comum</h2>
+    <p>Aqui analisamos sua <b>capacidade funcional completa</b> — identificando limitações, riscos de lesão e pontos de melhora antes de montar uma única série de treino.</p>
+    <p>Testes específicos como <b>H/Q</b>, análise de força, assimetria entre membros, avaliação postural e capacidade aeróbica formam o mapa do seu corpo.</p>
+    <p>O resultado: um treino totalmente individualizado, seguro e eficiente — sem achismo.</p>
+  </div>
+
+  <div class="radar-wrap reveal delay-1">
+    <svg viewBox="0 0 400 400">
+      <g class="radar-grid" fill="none">
+        <polygon points="200,60 340,200 200,340 60,200"/>
+        <polygon points="200,102 298,200 200,298 102,200"/>
+        <polygon points="200,144 256,200 200,256 144,200"/>
+        <line x1="200" y1="200" x2="200" y2="60"/>
+        <line x1="200" y1="200" x2="340" y2="200"/>
+        <line x1="200" y1="200" x2="200" y2="340"/>
+        <line x1="200" y1="200" x2="60" y2="200"/>
+      </g>
+
+      <polygon class="radar-poly" points="200,90 300,200 200,290 110,200"
+        fill="rgba(0,255,136,0.16)" stroke="url(#gradLine)" stroke-width="2"/>
+
+      <defs>
+        <linearGradient id="gradLine" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#00ff88"/>
+          <stop offset="100%" stop-color="#00ccff"/>
+        </linearGradient>
+      </defs>
+
+      <g class="radar-scan" opacity="0.5">
+        <line x1="200" y1="200" x2="200" y2="60" stroke="#00ff88" stroke-width="1.5"/>
+      </g>
+
+      <text class="radar-axis-label" x="200" y="44" text-anchor="middle">AERÓBICO</text>
+      <text class="radar-axis-label" x="360" y="204" text-anchor="start">H/Q</text>
+      <text class="radar-axis-label" x="200" y="366" text-anchor="middle">POSTURAL</text>
+      <text class="radar-axis-label" x="40" y="204" text-anchor="end">ASSIMETRIA</text>
+    </svg>
+  </div>
+</div>
+
+<!-- ============ PRÉVIA DO RELATÓRIO ============ -->
+<div class="report-preview reveal">
+  <div class="report-card">
+    <div class="report-head">Relatório · Avaliação Funcional <b>#0347</b></div>
+
+    <div class="report-row report-blur"><span>Score geral</span><b class="ok">87 / 100</b></div>
+    <div class="report-row report-blur"><span>Razão H/Q (joelho)</span><b>1.8 — dentro do ideal</b></div>
+    <div class="report-row report-blur"><span>Assimetria entre membros</span><b>4% — leve</b></div>
+    <div class="report-row report-blur"><span>Capacidade aeróbica</span><b>VO₂ estimado 41</b></div>
+    <div class="report-row report-blur"><span>Padrão postural</span><b>2 desvios identificados</b></div>
+
+    <div class="report-lock">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      <p>Esse é o tipo de dado que você recebe na sua avaliação. Relatório completo liberado depois do seu teste.</p>
+      <a href="https://wa.me/5531988786990?text=Ol%C3%A1!%20Quero%20agendar%20minha%20avalia%C3%A7%C3%A3o%20e%20receber%20meu%20relat%C3%B3rio." class="btn btn-ghost">Quero meu relatório</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SOBRE ============ -->
+<section class="section tight reveal">
+  <p class="eyebrow">Quem te acompanha</p>
+  <h2 class="title">Sobre mim</h2>
+  <p class="subtitle" style="max-width:760px;">
+    Sou personal trainer especializado em transformação física real. Meu trabalho não é só montar treino — é entender seu corpo de forma completa. Através de testes específicos como H/Q, análise de força, assimetria e capacidade aeróbica, identifico exatamente o que você precisa para evoluir com segurança e resultado. Aqui você não treina no achismo: você segue um método estruturado para evolução constante.
+  </p>
+</section>
+
+<!-- ============ PRA QUEM É / NÃO É ============ -->
+<section class="section reveal">
+  <p class="eyebrow">Antes de começar</p>
+  <h2 class="title">Esse método é pra você?</h2>
+
+  <div class="fit-split">
+    <div class="fit-col yes">
+      <h3>Pra quem é</h3>
+      <div class="fit-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+        Treina há meses e o espelho não mudou
+      </div>
+      <div class="fit-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+        Sente dor toda vez que agacha ou corre
+      </div>
+      <div class="fit-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+        Quer entender o porquê de cada exercício, não só copiar treino de vídeo
+      </div>
+    </div>
+
+    <div class="fit-col no">
+      <h3>Não é pra você</h3>
+      <div class="fit-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        Quer treino pronto sem passar por avaliação
+      </div>
+      <div class="fit-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        Não topa treinar com constância pelo menos 2x por semana
+      </div>
+      <div class="fit-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        Só quer treino de graça, sem investir em avaliação
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VIDEO ============ -->
+<section class="section reveal">
+  <p class="eyebrow">Em 90 segundos</p>
+  <h2 class="title">Entenda o método</h2>
+  <div class="video-box">
+    <video controls playsinline>
+      <source src="apresentacao.mp4" type="video/mp4">
+    </video>
+  </div>
+</section>
+
+<!-- ============ RESULTADOS ============ -->
+<section class="section reveal">
+  <p class="eyebrow">Números</p>
+  <h2 class="title">Resultados reais</h2>
+
+  <div class="stat-row">
+    <div class="stat"><div class="num">+100</div><div class="label">Alunos atendidos</div></div>
+    <div class="stat"><div class="num">+3</div><div class="label">Anos de experiência</div></div>
+    <div class="stat"><div class="num">100%</div><div class="label">Personalizado</div></div>
+  </div>
+
+  <div class="grid">
+    <div class="card transform-card">
+      <div class="transform-grid">
+        <figure><img src="antes.jpg" alt="Antes"><figcaption>Antes</figcaption></figure>
+        <figure><img src="depois.jpg" alt="Depois"><figcaption class="after">Depois</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="card practice-card">
+      <img src="aula.jpg" alt="Aula em andamento">
+      <h3>Na prática</h3>
+      <p>Treino aplicado com acompanhamento real e individual.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AVALIAÇÃO COMPLETA ============ -->
+<section class="section reveal">
+  <p class="eyebrow">Protocolo de testes</p>
+  <h2 class="title">Avaliação completa</h2>
+
+  <div class="grid">
+    <div class="card test-card"><span class="num">01</span><h3>Teste H/Q</h3><p>Identifica risco de lesão no joelho.</p></div>
+    <div class="card test-card"><span class="num">02</span><h3>Assimetria</h3><p>Detecta diferença de força entre pernas.</p></div>
+    <div class="card test-card"><span class="num">03</span><h3>Aeróbico</h3><p>Avalia condicionamento físico.</p></div>
+    <div class="card test-card"><span class="num">04</span><h3>Postural</h3><p>Corrige padrões e evita lesão.</p></div>
+  </div>
+</section>
+
+<!-- ============ SEGURANÇA ============ -->
+<section class="section tight reveal">
+  <p class="eyebrow">Base científica</p>
+  <h2 class="title">Segurança em primeiro lugar</h2>
+  <p class="subtitle">Treinos estruturados com base em avaliação completa, reduzindo risco de lesão e garantindo evolução segura.</p>
+</section>
+
+<!-- ============ PLANOS ============ -->
+<section class="section reveal">
+  <p class="eyebrow">Como treinar comigo</p>
+  <h2 class="title">Planos</h2>
+
+  <div class="grid">
+    <div class="card plan-card featured">
+      <span class="plan-badge">Mais procurado</span>
+      <h3>Consultoria Online</h3>
+      <div class="phone"><img id="app" src="mfit1.jpg" alt="App de acompanhamento"></div>
+      <p class="desc">Treino personalizado com acompanhamento completo, ajustes semanais e suporte direto.</p>
+      <div class="app-box">
+        <img src="mfit.png" alt="MFIT Personal">
+        <p>Usamos o app <b>MFIT Personal</b> para controle total do treino, evolução e acompanhamento em tempo real.</p>
+      </div>
+      <a href="https://wa.me/5531988786990?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20a%20Consultoria%20Online." class="btn" style="margin-top:20px;">Quero esse plano</a>
+    </div>
+
+    <div class="card plan-card">
+      <h3>Personal Presencial</h3>
+      <p class="desc">Caderno exclusivo de progressão com controle total da evolução, treino a treino.</p>
+      <a href="https://wa.me/5531988786990?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20Personal%20Presencial." class="btn btn-ghost">Saber mais</a>
+    </div>
+
+    <div class="card plan-card">
+      <h3>Natação</h3>
+      <p class="desc">Treinamento técnico para evolução e performance dentro d'água.</p>
+      <a href="https://wa.me/5531988786990?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20treinamento%20de%20Nata%C3%A7%C3%A3o." class="btn btn-ghost">Saber mais</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ANAMNESE ============ -->
+<section class="section reveal" id="anamnese">
+  <p class="eyebrow">Primeiro passo</p>
+  <h2 class="title">Avaliação inicial</h2>
+  <p class="subtitle">Preencha rápido — eu recebo direto no WhatsApp e te retorno com os próximos passos.</p>
+
+  <div class="form-shell">
+    <form id="anamneseForm">
+      <div class="form-grid">
+        <div class="field full">
+          <label for="nome">Nome</label>
+          <input id="nome" name="nome" placeholder="Seu nome completo" required>
+        </div>
+        <div class="field">
+          <label for="idade">Idade</label>
+          <input id="idade" name="idade" type="number" placeholder="Ex: 28" required>
+        </div>
+        <div class="field">
+          <label for="altura">Altura (cm)</label>
+          <input id="altura" name="altura" type="number" placeholder="Ex: 175" required>
+        </div>
+        <div class="field">
+          <label for="peso">Peso (kg)</label>
+          <input id="peso" name="peso" type="number" placeholder="Ex: 80" required>
+        </div>
+        <div class="field">
+          <label for="objetivo">Objetivo</label>
+          <select id="objetivo" name="objetivo" required>
+            <option value="" disabled selected>Selecione</option>
+            <option>Emagrecer</option>
+            <option>Hipertrofia</option>
+            <option>Performance</option>
+            <option>Saúde geral</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="joelho">Dor no joelho?</label>
+          <input id="joelho" name="joelho" placeholder="Sim / Não — onde?">
+        </div>
+        <div class="field full">
+          <label for="assimetria">Diferença entre pernas?</label>
+          <input id="assimetria" name="assimetria" placeholder="Sente alguma diferença de força ou mobilidade?">
+        </div>
+      </div>
+      <button type="submit" class="btn">Enviar para o WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<footer>MÉTODO NICOLAS · TREINO COM CIÊNCIA, NÃO COM ACHISMO</footer>
+
+<a href="https://wa.me/5531988786990?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20m%C3%A9todo." class="whatsapp" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.5-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.4.1-.2 0-.4 0-.5C10 9 9.5 7.8 9.3 7.3c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2.1 3.2 5 4.4.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3z"/><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+</a>
+
+<script>
+// ---------- fallback de mídia (foto/vídeo ainda não subidos) ----------
+// Quando video.mp4, antes.jpg etc ainda não existem no repositório, isso troca
+// o elemento quebrado por um bloco com a cara do site + o nome do arquivo esperado.
+// Assim que você subir o arquivo real com o mesmo nome, o placeholder some sozinho.
+const ICON_IMG = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 15l-5-5-9 9"/></svg>';
+const ICON_VIDEO = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="M21 8.5v7l-4-2.5v-2z"/></svg>';
+
+function makePlaceholder(icon, label, filename) {
+  const div = document.createElement('div');
+  div.className = 'media-placeholder';
+  div.innerHTML = `${icon}<span class="mp-label">${label}</span><span class="mp-file">${filename}</span>`;
+  return div;
+}
+
+// imagens: troca no erro
+document.querySelectorAll('img[src]').forEach(img => {
+  img.addEventListener('error', () => {
+    const label = img.getAttribute('alt') || 'Imagem';
+    const ph = makePlaceholder(ICON_IMG, label, img.getAttribute('src'));
+    img.replaceWith(ph);
+  }, { once: true });
+});
+
+// vídeos: troca se nenhuma <source> carregar
+document.querySelectorAll('video').forEach(video => {
+  video.addEventListener('error', handleVideoError, true);
+  video.querySelectorAll('source').forEach(s => s.addEventListener('error', handleVideoError));
+
+  function handleVideoError() {
+    if (video.dataset.failed) return; // evita duplicar
+    video.dataset.failed = 'true';
+    const src = video.querySelector('source')?.getAttribute('src') || 'vídeo';
+    const label = video.closest('.hero') ? 'Vídeo de fundo (hero)' : 'Vídeo de apresentação';
+    const ph = makePlaceholder(ICON_VIDEO, label, src);
+    ph.style.position = video.closest('.hero') ? 'absolute' : 'static';
+    if (video.closest('.hero')) ph.style.inset = '0';
+    video.replaceWith(ph);
+  }
+});
+
+// ---------- scroll reveal ----------
+const revealEls = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      revealObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.15 });
+revealEls.forEach(el => revealObserver.observe(el));
+
+// radar chart separately, slightly different threshold for its own container
+const radar = document.querySelector('.radar-wrap');
+if (radar) {
+  const radarObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        radar.classList.add('in');
+        radarObserver.unobserve(radar);
+      }
+    });
+  }, { threshold: 0.3 });
+  radarObserver.observe(radar);
+}
+
+// ---------- app screenshots crossfade ----------
+const imagens = ["mfit1.jpg", "mfit2.jpg", "mfit3.jpg"];
+let i = 0;
+const appImg = document.getElementById("app");
+if (appImg) {
+  const appInterval = setInterval(() => {
+    if (!appImg.isConnected) { clearInterval(appInterval); return; } // virou placeholder, para o loop
+    i = (i + 1) % imagens.length;
+    appImg.style.opacity = 0;
+    setTimeout(() => {
+      appImg.src = imagens[i];
+      appImg.style.opacity = 1;
+    }, 250);
+  }, 2600);
+}
+
+// ---------- anamnese -> whatsapp + backup por e-mail ----------
+// IMPORTANTE: troque SEU_EMAIL_AQUI@gmail.com pelo seu e-mail real.
+// O FormSubmit.co é um serviço gratuito sem backend: na primeira vez que alguém
+// enviar o formulário, ele manda um e-mail de confirmação pra você ativar o endpoint.
+// Depois disso, todo envio do form cai automaticamente na sua caixa de entrada
+// -- mesmo que a pessoa feche a aba antes de confirmar o WhatsApp.
+const FORM_BACKUP_EMAIL = 'SEU_EMAIL_AQUI@gmail.com';
+
+const form = document.getElementById('anamneseForm');
+if (form) {
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(form).entries());
+    const msg =
+`Olá! Quero fazer minha avaliação inicial.
+Nome: ${d.nome}
+Idade: ${d.idade}
+Altura: ${d.altura}cm
+Peso: ${d.peso}kg
+Objetivo: ${d.objetivo}
+Dor no joelho: ${d.joelho || 'não informado'}
+Diferença entre pernas: ${d.assimetria || 'não informado'}`;
+
+    // salva o lead por e-mail em paralelo (não bloqueia o WhatsApp se falhar)
+    try {
+      fetch(`https://formsubmit.co/ajax/${FORM_BACKUP_EMAIL}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          _subject: `Novo lead: ${d.nome}`,
+          ...d
+        })
+      });
+    } catch (err) {
+      console.warn('Backup por e-mail falhou, seguindo só com WhatsApp.', err);
+    }
+
+    window.open(`https://wa.me/5531988786990?text=${encodeURIComponent(msg)}`, '_blank');
+  });
+}
+</script>
+
+</body>
+</html>
